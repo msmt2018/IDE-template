@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' //如果是*.kt则需要 kotlin android插件
+}
+
+android {
+    namespace "com.example.androidimgui"
+    ndkVersion "27.1.12297006" 
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.androidimgui"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    externalNativeBuild {
+        ndkBuild {
+            path "src/main/jni/Android.mk" 
+        }
+    }
+}
+
+dependencies {
+  //imgui是ndk构建，所以不需要任何额外sdk依赖，如有需要自行添加
+}
